@@ -111,7 +111,7 @@ P(s_i=1)=\sigma(\beta (h_i-\theta))
 把 $`I_i=(R_i-1)/g`$ 按 $`g`$ 展开：
 
 ```math
-I_i=\sum_j W_{ij}s_j+g\left[\sum_{j<l}W^{+}_{ij}W^{+}_{il}s_js_l-\left(\sum_jW^{+}_{ij}s_j\right)\left(\sum_kW^{-}_{ik}s_k\right)+\sum_{k\le m}W^{-}_{ik}W^{-}_{im}s_ks_m\right]+O(g^2)
+I_i=\sum_j W_{ij}s_j+g\left[\sum_{j \lt l}W^{+}_{ij}W^{+}_{il}s_js_l-\left(\sum_jW^{+}_{ij}s_j\right)\left(\sum_kW^{-}_{ik}s_k\right)+\sum_{k\le m}W^{-}_{ik}W^{-}_{im}s_ks_m\right]+O(g^2)
 ```
 
 - 它是"二阶项 + 高阶项"；$`g\to 0`$ 时回到标准模型。
@@ -190,7 +190,7 @@ I_i=\sum_j W_{ij}s_j+\frac{1}{\prod_k(1+gW^{-}_{ik}s_k)}\left[\frac{\prod_j(1+gW
 
 ### 4.1 实现检查（`00_checks`）
 - $`g=10^{-3}`$ 时高阶输入与 $`Ws`$ 最大相差 0.002；
-- 各阶之和与 $`(R-1)/g`$ 相差 $`<10^{-6}`$；最低阶等于 $`Ws`$；三阶系数与逐对求和一致；
+- 各阶之和与 $`(R-1)/g`$ 相差 $` \lt 10^{-6}`$；最低阶等于 $`Ws`$；三阶系数与逐对求和一致；
 - 复位有效：每步都发放的成员膜电位保持有界。
 
 ### 4.2 标准 vs 高阶（`01_property_battery`）
