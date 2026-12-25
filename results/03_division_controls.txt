@@ -1,0 +1,11 @@
+INPUT PER STEP when exactly the target fires (P = 100, 8 targets): members | non-members mean +- s.d. (max)
+  Higher-order (R-1)/g, kappa=2         16.89 |  -0.13 +- 0.17 (1.56)
+  Control form A, kappa=2               17.30 |  -0.05 +- 0.33 (2.42)
+  Control without division, kappa=2     21.96 |   0.67 +- 0.78 (9.29)
+  Standard, kappa=6.67                   6.00 |  -0.68 +- 0.75 (2.55)
+CAPACITY: mean overlap (non-member rate) at P = 10 20 35 50 75 100 150 200 300
+  Higher-order (R-1)/g, kappa=2        1.00(0.00) 1.00(0.00) 1.00(0.00) 1.00(0.00) 1.00(0.00) 0.94(0.02) 0.88(0.04) 0.13(0.28) -0.00(0.34)
+  Control form A, kappa=2              1.00(0.00) 1.00(0.00) 0.97(0.01) 0.58(0.12) 0.25(0.25) -0.04(0.39) 0.05(0.37) 0.06(0.41) 0.00(0.41)
+  Control without division, kappa=2    1.00(0.00) 0.34(0.65) 0.00(1.00) 0.00(1.00) 0.00(1.00) 0.00(1.00) 0.00(1.00) 0.00(1.00) 0.00(1.00)
+  Standard, kappa=6.67                 1.00(0.00) 1.00(0.00) 0.90(0.03) 0.47(0.12) 0.29(0.20) -0.01(0.35) 0.06(0.33) 0.05(0.38) 0.01(0.40)
+55 s

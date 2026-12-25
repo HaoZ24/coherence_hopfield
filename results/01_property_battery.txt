@@ -1,0 +1,43 @@
+CAPACITY: mean overlap at P =   10   20   35   50   75  100  150  200  300
+  Standard, kappa=6.67         1.00 0.96 0.68 0.76 0.34 0.10 0.02 0.04 -0.01
+  Standard, kappa=5            0.75 0.87 0.88 0.77 0.71 0.30 0.00 0.02 0.01
+  Higher-order, kappa=2, g=2   1.00 1.00 1.00 1.00 1.00 0.94 0.53 0.22 0.03
+  Higher-order, kappa=1, g=5   1.00 1.00 1.00 1.00 1.00 0.87 0.75 0.80 0.18
+STATE AFTER RECALL at 20 patterns: member rate / non-member rate per step
+  Standard, kappa=6.67         0.95 / 0.015
+  Standard, kappa=5            0.94 / 0.000
+  Higher-order, kappa=2, g=2   1.00 / 0.000
+  Higher-order, kappa=1, g=5   1.00 / 0.000
+PARTIAL CUE: mean overlap at cued fraction  0.1  0.2  0.3  0.4  0.5  0.7  1.0
+  strong Standard, kappa=6.67         1.00 0.94 1.00 0.96 0.90 1.00 0.92
+  strong Standard, kappa=5            1.00 0.75 0.62 0.94 0.87 0.75 0.70
+  strong Higher-order, kappa=2, g=2   -0.00 1.00 1.00 1.00 1.00 1.00 1.00
+  strong Higher-order, kappa=1, g=5   -0.00 0.13 0.63 1.00 1.00 1.00 1.00
+  weak   Standard, kappa=6.67         0.12 0.94 1.00 0.96 0.90 1.00 0.92
+  weak   Standard, kappa=5            -0.00 0.62 0.62 0.94 0.87 0.75 0.70
+  weak   Higher-order, kappa=2, g=2   -0.00 0.00 0.00 0.81 0.87 1.00 1.00
+  weak   Higher-order, kappa=1, g=5   -0.00 0.00 0.00 0.00 0.00 0.50 1.00
+MEMBRANE NOISE after recall (from step 600): fraction of trials kept at s.d.  0.3  0.6  1.0  1.5  2.0  3.0  4.5
+  Standard, kappa=6.67         1.00 0.94 0.69 0.62 0.38 0.12 0.00
+  Standard, kappa=5            0.62 0.62 0.31 0.06 0.00 0.06 0.00
+  Higher-order, kappa=2, g=2   1.00 1.00 1.00 1.00 0.81 0.69 0.12
+  Higher-order, kappa=1, g=5   1.00 1.00 0.94 0.94 0.44 0.38 0.00
+LOST SPIKES: mean overlap at loss probability  0.1  0.2  0.3  0.4
+  Standard, kappa=6.67         0.88 1.00 0.37 0.06
+  Standard, kappa=5            0.50 0.12 0.00 0.00
+  Higher-order, kappa=2, g=2   1.00 0.81 0.25 0.00
+  Higher-order, kappa=1, g=5   1.00 0.31 0.13 0.00
+TIMING (no cue current, one spike per chosen member): mean overlap at fraction of members  0.3  0.5  0.7  1.0
+  spread over  1 step(s)  Standard, kappa=6.67         -0.00 0.88 0.87 1.00
+  spread over  1 step(s)  Standard, kappa=5            -0.00 0.31 0.62 0.87
+  spread over  1 step(s)  Higher-order, kappa=2, g=2   -0.00 0.38 1.00 1.00
+  spread over  1 step(s)  Higher-order, kappa=1, g=5   -0.00 0.06 0.44 1.00
+  spread over  5 step(s)  Standard, kappa=6.67         -0.00 0.31 0.92 0.98
+  spread over  5 step(s)  Standard, kappa=5            -0.00 0.00 0.12 0.87
+  spread over  5 step(s)  Higher-order, kappa=2, g=2   -0.00 0.00 0.00 0.00
+  spread over  5 step(s)  Higher-order, kappa=1, g=5   -0.00 0.00 0.00 0.00
+  spread over 15 step(s)  Standard, kappa=6.67         -0.00 0.00 0.00 0.79
+  spread over 15 step(s)  Standard, kappa=5            -0.00 0.00 0.00 0.00
+  spread over 15 step(s)  Higher-order, kappa=2, g=2   -0.00 0.00 0.00 0.00
+  spread over 15 step(s)  Higher-order, kappa=1, g=5   -0.00 0.00 0.00 0.00
+333 s

@@ -1,0 +1,9 @@
+g = 1      max |higher-order - W s| = 4.0112
+g = 0.1    max |higher-order - W s| = 0.2065
+g = 0.01   max |higher-order - W s| = 0.0195
+g = 0.001  max |higher-order - W s| = 0.0019
+sum of orders 2..11 vs (R-1)/g at g = 0.3: max difference 1.5e-07
+order-2 term vs W s: max difference 2.2e-16
+order-3 coefficient, recurrence 1.175158e-02 vs explicit pairs 1.175158e-02
+one stored pattern, standard model: member rate 1.00, member potential 6.8 +- 0.0 (bounded: reset works)
+all checks passed
