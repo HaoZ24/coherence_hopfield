@@ -36,7 +36,7 @@ W_{ii}=0
 把权重按符号拆成兴奋和抑制两部分（两者都 $`\ge 0`$）：
 
 ```math
-W^{+}_{ij}=\max(W_{ij},0)
+W_{ij}^{+}=\max(W_{ij},0)
 ```
 
 ```math
@@ -68,7 +68,7 @@ I_i=\sum_j W_{ij} s_j
 高阶模型：兴奋输入在分子上相乘，抑制输入在分母上相乘，
 
 ```math
-R_i=\frac{\prod_j(1+g W^{+}_{ij}s_j)}{\prod_k(1+g W^{-}_{ik}s_k)}
+R_i=\frac{\prod_j(1+g W_{ij}^{+} s_j)}{\prod_k(1+g W_{ik}^{-} s_k)}
 ```
 
 ```math
@@ -108,16 +108,36 @@ P(s_i=1)=\sigma(\beta (h_i-\theta))
 
 ### 1.3 高阶模型与二阶模型的关系
 
-把 $`I_i=(R_i-1)/g`$ 按 $`g`$ 展开：
+把 $`I_i=(R_i-1)/g`$ 按 $`g`$ 展开，到 $`g`$ 的一次项：
 
 ```math
-I_i=\sum_j W_{ij}s_j+g\left[\sum_{j \lt l}W^{+}_{ij}W^{+}_{il}s_js_l-\left(\sum_jW^{+}_{ij}s_j\right)\left(\sum_kW^{-}_{ik}s_k\right)+\sum_{k\le m}W^{-}_{ik}W^{-}_{im}s_ks_m\right]+O(g^2)
+I_i = \sum_j W_{ij} s_j + g \left( A_i - B_i + C_i \right) + O(g^2)
+```
+
+其中三项分别是：
+
+兴奋 × 兴奋（两个不同的兴奋输入同时到达）：
+
+```math
+A_i = \sum_{j \lt l} W_{ij}^{+} \cdot W_{il}^{+} \cdot s_j \cdot s_l
+```
+
+兴奋 × 抑制：
+
+```math
+B_i = \left( \sum_j W_{ij}^{+} s_j \right) \cdot \left( \sum_k W_{ik}^{-} s_k \right)
+```
+
+抑制 × 抑制：
+
+```math
+C_i = \sum_{k \le m} W_{ik}^{-} \cdot W_{im}^{-} \cdot s_k \cdot s_m
 ```
 
 - 它是"二阶项 + 高阶项"；$`g\to 0`$ 时回到标准模型。
-- 同时到达的兴奋输入越多，乘积越大（超线性增益）。
-- 兴奋 × 抑制的交叉项为负：抑制把兴奋的乘积往回拉。
-- 抑制 × 抑制项为正：除法会饱和；单个抑制输入的有效权重是 $`W^{-}/(1+gW^{-})`$。
+- 兴奋 × 兴奋项 $`A_i`$：同时到达的兴奋输入越多，乘积越大（超线性增益）。
+- 兴奋 × 抑制项 $`B_i`$ 前面是负号：抑制把兴奋的乘积往回拉。
+- 抑制 × 抑制项 $`C_i`$ 前面是正号：除法会饱和；单个抑制输入的有效权重是 $`W^{-}/(1+gW^{-})`$。
 
 ### 1.4 只保留某一阶的模型
 
@@ -128,7 +148,7 @@ I_i^{(n)}=G_n c_i^{(n-1)}
 ```
 
 ```math
-c_i^{(m)}=\sum_{p+q=m}(-1)^q e_p(W^{+}_{i\cdot}s) h_q(W^{-}_{i\cdot}s)
+c_i^{(m)}=\sum_{p+q=m}(-1)^q e_p(W_{i\cdot}^{+}s) h_q(W_{i\cdot}^{-}s)
 ```
 
 - $`e_p`$：兴奋输入里任取 $`p`$ 个不同输入相乘再求和；$`h_q`$：抑制输入里取 $`q`$ 个（可重复）相乘再求和。
@@ -153,13 +173,13 @@ w=\frac{\kappa(1-f)}{Nf}
 无除法（抑制只出现在二阶项里）：
 
 ```math
-I_i=\sum_j W_{ij}s_j+\left[\frac{\prod_j(1+gW^{+}_{ij}s_j)-1}{g}-\sum_jW^{+}_{ij}s_j\right]
+I_i=\sum_j W_{ij} s_j+\left[\frac{\prod_j(1+g W_{ij}^{+} s_j)-1}{g}-\sum_j W_{ij}^{+} s_j\right]
 ```
 
 写法 A（高阶部分再除以抑制的乘积）：
 
 ```math
-I_i=\sum_j W_{ij}s_j+\frac{1}{\prod_k(1+gW^{-}_{ik}s_k)}\left[\frac{\prod_j(1+gW^{+}_{ij}s_j)-1}{g}-\sum_jW^{+}_{ij}s_j\right]
+I_i=\sum_j W_{ij} s_j+\frac{1}{\prod_k(1+g W_{ik}^{-} s_k)}\left[\frac{\prod_j(1+g W_{ij}^{+} s_j)-1}{g}-\sum_j W_{ij}^{+} s_j\right]
 ```
 
 ## 2. 代码结构
